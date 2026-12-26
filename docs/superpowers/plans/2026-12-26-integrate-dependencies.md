@@ -43,3 +43,18 @@ Verify main and the regular docs workflow. Keep installed Windows recovery,
 isolated macOS restore and packaged updater verification separate. No application
 release or migration. Revert the integrated change through review if it regresses
 behavior and reopen affected advisories.
+
+## Amendment · audit the installer separately
+
+The first PR run passed its project audits. The
+[setup log](https://github.com/udhawan97/Voyalier/actions/runs/51917421788/job/160516466827)
+also showed an npm warning while installing pnpm itself. An isolated lock for
+pnpm 11.7.0 reproduced four high-severity advisories on that single package.
+11.11.0 is the first v11 release outside all four reported ranges.
+
+Change the root package manager and the six pnpm setup versions in CI, docs,
+release and security hygiene together. Require an exact version-only diff,
+actionlint, a clean isolated npm audit, a frozen install with the existing lock
+and the full checks above on the revised head. Inspect the hosted installer logs.
+Verify release pins statically and with the workflow fixtures. Do not dispatch a
+release. Keep integration on hold if the patched tool cannot reproduce the build.

@@ -135,7 +135,7 @@ Private evidence: `/Users/umang/Documents/Codex/2026-10-13/new-chat/work/capo-20
 CAPO MaR8Sd claimed 0A for the isolated `codex/voyalier-dependency-fixes-20261226`
 worktree on `8735c90924375d10800c571c49b18060a504edaf`. The
 [integration plan](2026-12-26-integrate-dependencies.md) reconciles the overlapping
-dependency PRs. Plan SHA-256
+dependency PRs. Original plan SHA-256
 `4d405d00845d28ca7a6666b7a22b304f5b6e6e987d0dfc9ae486d0622b678bbb`.
 Both plan rounds returned APPROVE_WITH_NITS from evidence, coverage, risk
 and outcome. Confirmed the Cargo path from the failed job, checked the unchanged
@@ -152,3 +152,11 @@ The PR records the final head, checks and outcome.
 Keep 0B open. Verify recovery on an installed Windows build, repeat restore on
 macOS in isolation and qualify the packaged updater on the exact artifacts
 before considering a release.
+
+The first review of [PR 174](https://github.com/udhawan97/Voyalier/pull/174)
+found four high advisories in the separately installed pnpm tool despite green
+project checks. The amended plan covers seven version pins. Its SHA-256 is
+`ca9393565772494f48c58dd0749e54eeadec816aa2f38480d2ce9be453b3f791`.
+The amendment received APPROVE_WITH_NITS in all four roles, then APPROVE
+in all four after separating the installer audit, static release checks and
+post-merge docs verification. Recheck the revised candidate before merging.
