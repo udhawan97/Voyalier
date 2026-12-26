@@ -4,14 +4,12 @@ Canonical queue: [Scheduled update phases](2026-10-20-scheduled-update-phases.md
 
 ## Current state
 
-Security reconciliation completed on October 20, 2026. The planning queue is
-delivered through PR 132; read its current GitHub state for integration status.
-[PR 131](https://github.com/udhawan97/Voyalier/pull/131) merged as
-`6da5e8330aaa143f0276f2fe8bb96e43231209e6` after all required checks passed on
-`a66e5a9c964c095b383725a5c272ddd3098e30ba`. Its security fixes are now included in
-[PR 132](https://github.com/udhawan97/Voyalier/pull/132). Recheck the planning PR's
-current head and all required checks before merging. No future product packet
-has been implemented, and no additional native acceptance is asserted here.
+The October planning baseline has been integrated. Main at
+`8735c90924375d10800c571c49b18060a504edaf` includes the repairs from
+[PR 131](https://github.com/udhawan97/Voyalier/pull/131), the queue from
+[PR 132](https://github.com/udhawan97/Voyalier/pull/132) and
+[PR 144](https://github.com/udhawan97/Voyalier/pull/144). The December
+dependency refresh below is separate and remains on the readiness branch.
 
 The existing native plan records restore staging failure under isolation,
 blocked OS-keychain access and no separate WebKit datastore identity. These
@@ -20,7 +18,7 @@ required native cases prevent 0B acceptance even when evidence collection ends.
 
 | Packet | State                           | Next action                                                             |
 | ------ | ------------------------------- | ----------------------------------------------------------------------- |
-| 0A     | Accepted                        | Reconcile new security findings if they arise; do not repeat PR 131     |
+| 0A     | Verification blocked            | Check the readiness branch against the hosted source and audit gates    |
 | 0B     | Verification blocked            | Complete isolated native restore and the remaining platform evidence    |
 | 1A     | Ready                           | Populate the shared profile fixture without duplicating revision checks |
 | 1B     | Pending 1A                      | Extend wallet/money nested transport coverage                           |
@@ -133,3 +131,29 @@ Baseline audit: ctutils0.4.2, one vulnerability RUSTSEC-2026-0385. Targeted reso
 `./scripts/check.sh all` passed on the repaired source: web/contracts/docs, Rust core/app/server, desktop including optimized updater-disabled assertion, live HTTP, and26 Chromium/WebKit end-to-end cases. Production JavaScript audit found no known vulnerabilities; locked metadata, credential-pattern scan and whitespace check passed. Initial docs formatting failure was fixed with repository Prettier, then the full gate reran successfully. Graphify code refresh and scoped dependency/security query succeeded with48 zero-node source warnings; generated graph is ignored and its AST/navigation evidence is not behavioral acceptance.
 
 Private evidence: `/Users/umang/Documents/Codex/2026-10-13/new-chat/work/capo-2026-10-25/voyalier-*`. Final exact SHA, hosted checks and implementation council remain pending at this checkpoint. All0B native, keychain, provider, updater, PDF, VoiceOver and Windows installer acceptance holds remain. No release tag or publication. Next action: verify the exact PR candidate, then integrate only after current protected source checks and council gates pass; verify its documentation deployment separately.
+
+## 26 December 2026 · 0A · CAPO wiOjFW
+
+The [build dependency plan](2026-12-26-build-dependencies.md) resumes
+`stay-calm-its-codex/production-readiness-20261125` at
+`66c6f25c6f3689956e8c133691ebe5d290885186`. The
+[dependency revision](https://github.com/udhawan97/Voyalier/commit/2c3c2cd04dded3c3118a1fbc4fdbfa02f654af7e)
+has tree `22269654e39157272dd293473cd63e715ff01c2d`. This refresh leaves
+the desktop bridge, data model and release workflows unchanged.
+
+The frozen install, production audit, locked Cargo metadata, Rust audit,
+credential pattern check and scoped Graphify query passed locally. The full
+development audit and Rust maintenance warnings still need follow-up.
+The SVG selector test passed on Node 24 and 26. The first web run timed
+out waiting for Trip notes. All 30 cases in that file passed in isolation.
+With three Vitest workers, `./scripts/check.sh all` exited successfully,
+including 26 browser journeys. The offline test server still rejects the
+optional local model probe, also observed in the
+[previous integration job](https://github.com/udhawan97/Voyalier/actions/runs/45753547056/job/139686729707).
+These checks do not validate that probe.
+
+Check hosted source and security results for the exact branch head before
+integration. Keep 0B, installed recovery, updater cancellation, Windows
+credentials, license review and screen-reader acceptance open. No merge,
+native acceptance or release is recorded here. A scoped revert of the
+dependency revision restores the preceding build inputs.
