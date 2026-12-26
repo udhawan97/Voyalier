@@ -58,3 +58,16 @@ actionlint, a clean isolated npm audit, a frozen install with the existing lock
 and the full checks above on the revised head. Inspect the hosted installer logs.
 Verify release pins statically and with the workflow fixtures. Do not dispatch a
 release. Keep integration on hold if the patched tool cannot reproduce the build.
+
+## Amendment · verify the setup action's own installer
+
+The [security job](https://github.com/udhawan97/Voyalier/actions/runs/51919583277/job/160523408290)
+first installed pnpm 11.7.0, then switched to the requested 11.11.0.
+The older release and security action references have the same bootstrap lock.
+Update those three action pins to the verified [v6.1.1 commit](https://github.com/pnpm/action-setup/commit/73e46992e05b19abd31f2f3c20e0e7370d762115).
+The observed web bootstrap uses 11.28.10. Keep 11.11.0 as the project version.
+
+Compare the three references and retain all other workflow content. Repeat
+the checks above. In security, web and live HTTP logs verify the resolved action,
+zero installer vulnerabilities and active pnpm. Check the docs job after merge.
+Keep the same static-only boundary for the two release steps.

@@ -160,3 +160,11 @@ project checks. The amended plan covers seven version pins. Its SHA-256 is
 The amendment received APPROVE_WITH_NITS in all four roles, then APPROVE
 in all four after separating the installer audit, static release checks and
 post-merge docs verification. Recheck the revised candidate before merging.
+
+The security job then exposed a separate bootstrap dependency. Its setup
+action installed 11.7.0 before selecting the requested CLI. The updated plan
+(SHA-256 `c432ce6ade9021b09b59396750537dfd3a88ed96a67cf6111a8a7c5a93b4f3dc`)
+covers the three affected action references. The plan review returned
+APPROVE_WITH_NITS from all four roles in round one. Evidence and risk
+returned APPROVE_WITH_NITS in round two, coverage and outcome APPROVE.
+Check the observed installer and final CLI separately on each hosted path.
