@@ -8,6 +8,9 @@ overrides:
   # GHSA-w27v-7q3p-w38r / GHSA-4vpr-x523-8j87: complete SVG script removal
   # for namespaced links and embedded HTML in the docs toolchain.
   svgo: 4.1.0
+  # ADR-0033 keeps the selector engine and its parser compatible inside SVGO.
+  "svgo@4.1.0>css-select": 7.0.0
+  "svgo@4.1.0>css-what": 8.1.0
   # GHSA-2883-xcg3-v3hh: bound empty merge-source work as well as !!omap work.
   # The docs toolchain is the only production consumer.
   js-yaml: 4.3.2
@@ -17,16 +20,16 @@ overrides:
   # GHSA-r28c-9q8g-f849 and GHSA-fxqj-rqcc-2cmp: postcss before 8.5.23 can
   # disclose arbitrary .map files via sourceMappingURL auto-loading. Reached
   # only transitively through docs-site > starlight > astro > vite.
-  postcss: ">=8.5.23"
+  postcss: ">=8.5.32"
   # GHSA-rj75-hqrm-r3gf: the docs-only nested-rule processor must admit
-  # patched selector-parser 7.1.6 without changing the Expressive Code release.
+  # patched selector-parser 7.1.8 without changing the Expressive Code release.
   postcss-nested: 7.0.2
-  # GHSA-587h-7wmj-h5pm: patch the Windows editor-command path in every
-  # web and docs toolchain consumer without changing their declared ranges.
-  vite: 8.3.3
-  # Keep Vite's required Rolldown cohort at its lowest supported patch so this
-  # advisory repair does not also pull in unrelated newer bundler patches.
-  "vite@8.3.3>rolldown": 1.2.11
+  vite: 8.3.7
+  # Keep Vite on the lowest supported Rolldown patch.
+  "vite@8.3.7>rolldown": 1.2.18
+  # Astro 7.4.7 needs Rolldown >=1.2.16. Keep its patch cohort on stable
+  # WASM peers rather than adopting the unrelated Rolldown 1.3 changes.
+  "astro@7.4.7>rolldown": 1.2.16
 minimumReleaseAgeExclude:
   - nanoid@3.3.18
   - prettier@3.9.5
