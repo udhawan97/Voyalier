@@ -4,14 +4,10 @@ Canonical queue: [Scheduled update phases](2026-10-20-scheduled-update-phases.md
 
 ## Current state
 
-Security reconciliation completed on October 20, 2026. The planning queue is
-delivered through PR 132; read its current GitHub state for integration status.
-[PR 131](https://github.com/udhawan97/Voyalier/pull/131) merged as
-`6da5e8330aaa143f0276f2fe8bb96e43231209e6` after all required checks passed on
-`a66e5a9c964c095b383725a5c272ddd3098e30ba`. Its security fixes are now included in
-[PR 132](https://github.com/udhawan97/Voyalier/pull/132). Recheck the planning PR's
-current head and all required checks before merging. No future product packet
-has been implemented, and no additional native acceptance is asserted here.
+The main branch includes [PR 131](https://github.com/udhawan97/Voyalier/pull/131),
+the [planning queue](https://github.com/udhawan97/Voyalier/pull/132) and
+[PR 144](https://github.com/udhawan97/Voyalier/pull/144). See the December 26
+checkpoint for the later dependency findings.
 
 The existing native plan records restore staging failure under isolation,
 blocked OS-keychain access and no separate WebKit datastore identity. These
@@ -20,7 +16,7 @@ required native cases prevent 0B acceptance even when evidence collection ends.
 
 | Packet | State                           | Next action                                                             |
 | ------ | ------------------------------- | ----------------------------------------------------------------------- |
-| 0A     | Accepted                        | Reconcile new security findings if they arise; do not repeat PR 131     |
+| 0A     | Implementing                    | Check the integration PR for final review and merge status              |
 | 0B     | Verification blocked            | Complete isolated native restore and the remaining platform evidence    |
 | 1A     | Ready                           | Populate the shared profile fixture without duplicating revision checks |
 | 1B     | Pending 1A                      | Extend wallet/money nested transport coverage                           |
@@ -133,3 +129,26 @@ Baseline audit: ctutils0.4.2, one vulnerability RUSTSEC-2026-0385. Targeted reso
 `./scripts/check.sh all` passed on the repaired source: web/contracts/docs, Rust core/app/server, desktop including optimized updater-disabled assertion, live HTTP, and26 Chromium/WebKit end-to-end cases. Production JavaScript audit found no known vulnerabilities; locked metadata, credential-pattern scan and whitespace check passed. Initial docs formatting failure was fixed with repository Prettier, then the full gate reran successfully. Graphify code refresh and scoped dependency/security query succeeded with48 zero-node source warnings; generated graph is ignored and its AST/navigation evidence is not behavioral acceptance.
 
 Private evidence: `/Users/umang/Documents/Codex/2026-10-13/new-chat/work/capo-2026-10-25/voyalier-*`. Final exact SHA, hosted checks and implementation council remain pending at this checkpoint. All0B native, keychain, provider, updater, PDF, VoiceOver and Windows installer acceptance holds remain. No release tag or publication. Next action: verify the exact PR candidate, then integrate only after current protected source checks and council gates pass; verify its documentation deployment separately.
+
+### 26 December 2026 · 01:35 CST · 0A dependency integration checkpoint
+
+CAPO MaR8Sd claimed 0A for the isolated `codex/voyalier-dependency-fixes-20261226`
+worktree on `8735c90924375d10800c571c49b18060a504edaf`. The
+[integration plan](2026-12-26-integrate-dependencies.md) reconciles the overlapping
+dependency PRs. Plan SHA-256
+`4d405d00845d28ca7a6666b7a22b304f5b6e6e987d0dfc9ae486d0622b678bbb`.
+Both plan rounds returned APPROVE_WITH_NITS from evidence, coverage, risk
+and outcome. Confirmed the Cargo path from the failed job, checked the unchanged
+harness list too, kept the parser macro resolution and tested both Rust minimums.
+
+The source checkpoint passed frozen install, production and full pnpm audits,
+Cargo audit, Rust 1.89 default and 1.90 desktop locked checks, the SVG fixture
+on Node 24 and 26, lint and both affected suites (23 tests). Development lint
+updates within existing ranges cleared the last two minimatch advisories.
+Cargo has 11 warnings and zero vulnerabilities. Complete the full gate, both
+implementation review rounds and current PR checks before integration.
+The PR records the final head, checks and outcome.
+
+Keep 0B open. Verify recovery on an installed Windows build, repeat restore on
+macOS in isolation and qualify the packaged updater on the exact artifacts
+before considering a release.
